@@ -93,8 +93,8 @@ Things the documentation doesn't settle; they need a real account to verify:
 2. **Omniva "pakikood"** (drop-off code, label printed at the machine): no dedicated API service is documented.
    The "registration SMS" setting sends `notifications: [{type: REGISTERED, channel: sms}]`; whether that SMS
    carries a usable drop-off code is unverified.
-3. **SmartPost `additionalservices.labelprinted`** is not sent; if shipments show up as "awaiting label" in
-   self-service, it may be needed.
+3. ~~SmartPost `additionalservices.labelprinted`~~ — **resolved in v0.1.2** by the first real shipment: without it
+   the order sits in self-service "New Shipment" as "awaiting label". Now always sent as `"true"`.
 4. **Omniva `X-Integration-Agent-Id`** header is not sent (the value has to be issued by Omniva).
 
 ## Carrier documentation

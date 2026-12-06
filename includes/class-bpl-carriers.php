@@ -117,7 +117,8 @@ class BPL_Carriers {
 				'email' => $s['sender_email'],
 			);
 		}
-		// ponytail: additionalservices.labelprinted omitted; flip it if self-service shows orders as "awaiting label".
+		// Without labelprinted the order sits in self-service "New Shipment" as "awaiting label"; we print via the API.
+		$item['additionalservices'] = array( 'labelprinted' => 'true' );
 		return array( 'orders' => array( 'item' => self::strip_empty( $item ) ) );
 	}
 

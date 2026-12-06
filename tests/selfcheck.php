@@ -46,6 +46,7 @@ check( 'smartpost destination is only place_id', array( 'place_id' => '01007641'
 check( 'smartpost no sender / size without door code', ! isset( $q['sender'] ) && ! isset( $q['size'] ) );
 check( 'smartpost recipient phone', '+37251234567' === $q['recipient']['phone'] );
 check( 'smartpost source EE', array( 'country' => 'EE' ) === $q['source'] );
+check( 'smartpost labelprinted', 'true' === $q['additionalservices']['labelprinted'] );
 $q2 = BPL_Carriers::smartpost_payload( array( 'country' => 'FI', 'phone' => '040 123 4567' ) + $o, array( 'smartpost_doorcode' => 'yes' ) + $s )['orders']['item'];
 check( 'smartpost door code: sender + size', 'M' === $q2['size'] && '+3725551234' === $q2['sender']['phone'] );
 check( 'smartpost FI destination still only place_id', array( 'place_id' => '96331' ) === $q2['destination'] );
